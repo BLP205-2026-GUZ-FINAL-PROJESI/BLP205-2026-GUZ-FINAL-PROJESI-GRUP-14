@@ -27,8 +27,8 @@
 
 ## 2. Öğrenci
 
-- **Öğrenci No:** _
-- **GitHub kullanıcı adı:** _
+- **Öğrenci No:** 202507012050
+- **GitHub kullanıcı adı:** persilex
 - **Yazdığı dosyalar:** _
 - **Fonksiyonlar:** _
 - **Test ettiği bölümler:** _
