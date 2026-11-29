@@ -3,6 +3,16 @@
 //  Modul 1B: Duyuru panosu (dairesel bagli liste) ve dosya islemleri
 //  Sorumlu: 2. Ogrenci
 //
+//  Yapilan islemler ve zaman karmasikliklari:
+//    Sona duyuru ekle .......... O(1) baglama, O(m) metin kopyalama
+//    Duyurulari bir tur listele  O(n + t)
+//    Duyuru listesini temizle .. O(n)
+//    Dort sabit ornek yukle .... O(1)
+//    Kitap kaydini ayir ........ O(s)
+//    Katalogu yaz / oku ........ O(b)
+//
+//  n: duyuru sayisi, m: yeni duyurunun uzunlugu, t: tum duyuru metinlerinin
+//  toplam uzunlugu, s: kayit satirinin uzunlugu, b: dosyanin bayt sayisi.
 // ============================================================================
 #include "modul1_duyuru_dosya.h"
 #include "modul1_kitap.h"   // katalogBasi(), kitapTabloBasligiYazdir(), kitapYazdir()
@@ -26,6 +36,7 @@ struct DuyuruDugum {
 
 DuyuruDugum* son = nullptr;   // Liste doluyken son->next ilk dugumdur.
 
+// Metni yeni dugume kopyalar O(m), dugumu son isaretcisiyle sona baglar O(1).
 size_t sonaDuyuruEkle(const string& metin)
 {
     const size_t numara = (son == nullptr) ? 1 : son->numara + 1;
@@ -41,6 +52,7 @@ size_t sonaDuyuruEkle(const string& metin)
     return numara;
 }
 
+// Ilk dugume donene kadar her duyuruyu bir kez yazdirir. O(n + t)
 void duyurulariListele()
 {
     baslikYazdir("DUYURULAR");
@@ -60,6 +72,7 @@ void duyurulariListele()
 
 } // namespace
 
+// Sabit uzunluktaki dort ornek duyuruyu sona ekler. O(1)
 void duyuruOrnekVeriYukle()
 {
     sonaDuyuruEkle("Kutuphane hafta ici 09.00-18.00 saatleri arasinda aciktir.");
@@ -68,12 +81,13 @@ void duyuruOrnekVeriYukle()
     sonaDuyuruEkle("Sinav haftasinda grup calisma odalari icin rezervasyon yapin.");
 }
 
+// Secime gore duyuru ekler O(m), bir tur listeler O(n + t) veya geri doner O(1).
 void duyuruMenu()
 {
     while (true) {
         baslikYazdir("DUYURU PANOSU");
-        cout << "  1. Ekle\n"
-             << "  2. Listele\n"
+        cout << "  1. Duyuru Ekle\n"
+             << "  2. Duyurulari Listele (bir tam tur)\n"
              << "  0. Geri Don\n";
         cizgiCiz();
 
@@ -90,6 +104,7 @@ void duyuruMenu()
     }
 }
 
+// Dairesel bagi kirar ve n dugumu sirayla siler. O(n)
 void duyurulariTemizle()
 {
     DuyuruDugum* gezici = nullptr;
@@ -113,6 +128,7 @@ namespace {
 
 const char KATALOG_DOSYASI[] = "katalog.txt";
 
+// Kitap listesini bir kez gezer ve her kitabi bir satira yazar. O(b)
 bool kataloguDosyayaYaz()
 {
     const KitapDugum* dugum = katalogBasi();
@@ -147,6 +163,7 @@ bool kataloguDosyayaYaz()
     return true;
 }
 
+// Alanin tek bir pozitif tam sayi icerdigini denetler. O(alan uzunlugu)
 bool pozitifTamSayiOku(const string& alan, int& deger)
 {
     istringstream akis(alan);
@@ -154,6 +171,7 @@ bool pozitifTamSayiOku(const string& alan, int& deger)
     return (akis >> deger) && deger > 0 && !(akis >> fazlalik);
 }
 
+// Satiri alanlarina ayirir ve kitap bilgilerini dogrular. O(s)
 bool kitapSatiriniAyir(const string& satir, Kitap& kitap)
 {
     istringstream kayit(satir);
@@ -173,6 +191,7 @@ bool kitapSatiriniAyir(const string& satir, Kitap& kitap)
         && pozitifTamSayiOku(sayfaSayisi, kitap.sayfaSayisi);
 }
 
+// Dosyayi satir satir okur, gecerli kitaplari gosterir, bozuk satirlari atlar. O(b)
 void kataloguDosyadanOkuVeGoster()
 {
     ifstream dosya(KATALOG_DOSYASI);
@@ -207,12 +226,13 @@ void kataloguDosyadanOkuVeGoster()
 
 } // namespace
 
+// Tek secimde katalogu yazar, okur veya ikisini yapar O(b); geri donus O(1).
 void dosyaIslemleriMenu()
 {
     while (true) {
         baslikYazdir("DOSYA ISLEMLERI");
-        cout << "  1. Katalogu Dosyaya Yaz\n"
-             << "  2. Dosyadan Oku ve Goster\n"
+        cout << "  1. Katalogu Dosyaya Yaz (ofstream)\n"
+             << "  2. Dosyadan Oku ve Goster (ifstream)\n"
              << "  3. Yaz ve Hemen Geri Oku\n"
              << "  0. Geri Don\n";
         cizgiCiz();
