@@ -9,7 +9,9 @@
 #include "ortak.h"          // tamSayiOku(), metinOku()
 
 #include <cstddef>
+#include <fstream>
 #include <iostream>
+#include <sstream>
 #include <string>
 
 using namespace std;
@@ -107,8 +109,123 @@ void duyurulariTemizle()
     cout << "[OK] Modul 1B - Duyuru panosu: " << silinen << " dugum silindi (delete).\n";
 }
 
+namespace {
+
+const char KATALOG_DOSYASI[] = "katalog.txt";
+
+bool kataloguDosyayaYaz()
+{
+    const KitapDugum* dugum = katalogBasi();
+    if (dugum == nullptr) {
+        cout << "[!] Katalog bos. Dosyaya yazilacak kitap yok.\n"
+             << "Yazilan kayit sayisi: 0\n";
+        return false;
+    }
+
+    ofstream dosya(KATALOG_DOSYASI);
+    if (!dosya) {
+        cout << "[!] Dosya yazmak icin acilamadi: " << KATALOG_DOSYASI << "\n";
+        return false;
+    }
+
+    size_t yazilan = 0;
+    for (; dugum != nullptr && dosya; dugum = dugum->next) {
+        const Kitap& kitap = dugum->veri;
+        dosya << kitap.id << '|' << kitap.ad << '|' << kitap.yazar
+              << '|' << kitap.sayfaSayisi << '\n';
+        ++yazilan;
+    }
+
+    dosya.close();
+    if (!dosya) {
+        cout << "[!] Dosya yazilirken hata olustu: " << KATALOG_DOSYASI << "\n";
+        return false;
+    }
+
+    cout << "[OK] Katalog dosyaya yazildi: " << KATALOG_DOSYASI << "\n"
+         << "Yazilan kayit sayisi: " << yazilan << "\n";
+    return true;
+}
+
+bool pozitifTamSayiOku(const string& alan, int& deger)
+{
+    istringstream akis(alan);
+    char fazlalik;
+    return (akis >> deger) && deger > 0 && !(akis >> fazlalik);
+}
+
+bool kitapSatiriniAyir(const string& satir, Kitap& kitap)
+{
+    istringstream kayit(satir);
+    string id;
+    string sayfaSayisi;
+
+    // Son alanin tumunu oku. Fazladan ayirac varsa sayi denetimi reddeder.
+    if (!getline(kayit, id, '|') || !getline(kayit, kitap.ad, '|')
+        || !getline(kayit, kitap.yazar, '|') || !getline(kayit, sayfaSayisi)) {
+        return false;
+    }
+
+    const char bosluklar[] = " \t\r\n\f\v";
+    return kitap.ad.find_first_not_of(bosluklar) != string::npos
+        && kitap.yazar.find_first_not_of(bosluklar) != string::npos
+        && pozitifTamSayiOku(id, kitap.id)
+        && pozitifTamSayiOku(sayfaSayisi, kitap.sayfaSayisi);
+}
+
+void kataloguDosyadanOkuVeGoster()
+{
+    ifstream dosya(KATALOG_DOSYASI);
+    if (!dosya) {
+        cout << "[!] Dosya bulunamadi veya acilamadi: " << KATALOG_DOSYASI << "\n";
+        return;
+    }
+
+    baslikYazdir("DOSYADAKI KITAPLAR");
+    kitapTabloBasligiYazdir();
+    size_t satirNo = 0;
+    size_t okunan = 0;
+    string satir;
+    while (getline(dosya, satir)) {
+        ++satirNo;
+        Kitap kitap;
+        if (!kitapSatiriniAyir(satir, kitap)) {
+            cout << "[!] Bozuk satir atlandi (satir " << satirNo << ").\n";
+            continue;
+        }
+        kitapYazdir(kitap);
+        ++okunan;
+    }
+
+    if (dosya.bad() || !dosya.eof()) {
+        cout << "[!] Dosya okunurken hata olustu: " << KATALOG_DOSYASI << "\n";
+    } else if (okunan == 0) {
+        cout << "[!] Dosyada gecerli kitap kaydi yok.\n";
+    }
+    cout << "Okunan kayit sayisi: " << okunan << "\n";
+}
+
+} // namespace
+
 void dosyaIslemleriMenu()
 {
-    // TODO (2. ogrenci): katalog.txt dosyasina yazma (ofstream) ve okuma (ifstream).
-    cout << "\n[!] Dosya islemleri henuz eklenmedi (Modul 1B - 2. ogrenci).\n";
+    while (true) {
+        baslikYazdir("DOSYA ISLEMLERI");
+        cout << "  1. Katalogu Dosyaya Yaz\n"
+             << "  2. Dosyadan Oku ve Goster\n"
+             << "  3. Yaz ve Hemen Geri Oku\n"
+             << "  0. Geri Don\n";
+        cizgiCiz();
+
+        switch (tamSayiOku("Seciminiz: ", 0, 3)) {
+            case 1: kataloguDosyayaYaz(); break;
+            case 2: kataloguDosyadanOkuVeGoster(); break;
+            case 3:
+                if (kataloguDosyayaYaz()) {
+                    kataloguDosyadanOkuVeGoster();
+                }
+                break;
+            case 0: return;
+        }
+    }
 }

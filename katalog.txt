@@ -1,0 +1,7 @@
+104|Algoritmalara Giris|Thomas H. Cormen|1312
+101|Veri Yapilari ve Algoritmalar|Rifat Colkesen|420
+107|Kurk Mantolu Madonna|Sabahattin Ali|160
+103|Temiz Kod|Robert C. Martin|464
+106|Suc ve Ceza|Fyodor Dostoyevski|687
+102|C++ Programlama Dili|Bjarne Stroustrup|1368
+105|Simyaci|Paulo Coelho|188
