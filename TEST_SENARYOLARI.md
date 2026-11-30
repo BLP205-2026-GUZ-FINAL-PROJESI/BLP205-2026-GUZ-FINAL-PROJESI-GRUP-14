@@ -66,12 +66,13 @@ Derleme: `g++ -std=c++11 *.cpp -o kutuphane` → Çalıştırma: `./kutuphane`
 
 | No | Senaryo | Girdi | Beklenen | Gerçekleşen | Durum | Test eden |
 |---|---|---|---|---|---|---|
-| 3-1 | Bubble vs Insertion | `3` → `1` | Orijinal sıra, iki sıralama sonucu ve karşılaştırma tablosu | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
-| 3-2 | Quick Sort | `3` → `2` | Kitaplar ID'ye göre sıralı, sayaçlar gösterilir | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
-| 3-3 | Binary Search (var) | `3` → `2` → `105` | Adımlar ve "bulundu" mesajı | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
-| 3-4 | Binary Search (yok) | `3` → `2` → `999` | Adımlar ve "bulunamadı" mesajı | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
-| 3-5 | Boş katalog | Tüm kitapları sil → `3` → `1`, `2` | "Katalog boş" mesajı | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
-| 3-6 | Tek kitap | Tek kitap bırak → `3` → `1` | Anlaşılır mesaj | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
+| 3-1 | Bubble vs Insertion | `3` → `1` | Orijinal sıra, iki sıralama sonucu ve karşılaştırma tablosu | Orijinal sıra gösterildi. İki sonuç da sayfa sayısına göre artan sırada. Bubble: 21 karşılaştırma, 10 takas. Insertion: 14 karşılaştırma, 10 kaydırma. | Geçti | yusufalltan (otomatik) |
+| 3-2 | Quick Sort | `3` → `2` | Kitaplar ID'ye göre sıralı, sayaçlar gösterilir | ID sırası 101–107. 11 karşılaştırma ve 6 takas gösterildi. | Geçti | yusufalltan (otomatik) |
+| 3-3 | Binary Search (var) | `3` → `2` → `105` | Adımlar ve "bulundu" mesajı | Sol, orta, sağ indisleri ve bakılan ID yazdırıldı. ID 105 üçüncü adımda bulundu. | Geçti | yusufalltan (otomatik) |
+| 3-4 | Binary Search (yok) | `3` → `2` → `999` | Adımlar ve "bulunamadı" mesajı | Sol, orta, sağ indisleri ve bakılan ID yazdırıldı. ID 999 üç adımda bulunamadı. | Geçti | yusufalltan (otomatik) |
+| 3-5 | Boş katalog | Tüm kitapları sil → `3` → `1`, `2` | "Katalog boş" mesajı | Yedi kitap silindi. Her iki menü seçeneği de boş katalog uyarısı verdi. | Geçti | yusufalltan (otomatik) |
+| 3-6 | Tek kitap | Tek kitap bırak → `3` → `1` | Anlaşılır mesaj | Sayfa karşılaştırması en az iki kitap istedi. Kalan 105 numaralı kitap ID aramasında bir adımda bulundu. | Geçti | yusufalltan (otomatik) |
+| 3-7 | Geçersiz arama girdisi | `3` → `2` → `abc` → `105` → `7` → `0` | Hatalı girişlerde uyarı verilir ve girdi yeniden istenir. | Harfli ID reddedildi, 105 bulundu ve 7 girilince 0 veya 1 istendi. | Geçti | yusufalltan (otomatik) |
 
 ## Modül 4 – Graf ve Kampüs Rotası
 
