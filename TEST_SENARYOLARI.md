@@ -51,16 +51,16 @@ Derleme: `g++ -std=c++11 *.cpp -o kutuphane` → Çalıştırma: `./kutuphane`
 
 | No | Senaryo | Girdi | Beklenen | Gerçekleşen | Durum | Test eden |
 |---|---|---|---|---|---|---|
-| 2-1 | Kuyruğa öğrenci ekleme | `2` → `1` → no, ad, kitap | Öğrenci sıranın sonuna eklenir | | | |
-| 2-2 | Kuyruğu listeleme | `2` → `3` | Öğrenciler FIFO sırasıyla, sıra numarasıyla listelenir | | | |
-| 2-3 | Dequeue | `2` → `2` | Baştaki öğrenciye "kitap verildi" mesajı, kayıt silinir | | | |
-| 2-4 | Boş kuyrukta Dequeue | Kuyruğu boşalt → `2` | "Kuyruk boş" mesajı | | | |
-| 2-5 | Aynı öğrenci no | Kuyrukta olan no ile ekleme | Uyarı verilir | | | |
-| 2-6 | Negatif öğrenci no | No: `-3` | Uyarı verilir | | | |
-| 2-7 | İşlem geçmişi | Modül 1'de kitap ekle → `2` → `4` | Eklenen kitap yığının en üstünde | | | |
-| 2-8 | Peek | `2` → `5` | En son işlem gösterilir, yığından çıkmaz | | | |
-| 2-9 | Pop | `2` → `6` | En son işlem çıkarılır ve gösterilir | | | |
-| 2-10 | Boş yığında Pop/Peek | Yığını boşalt → `5`, `6` | "Yığın boş" mesajı | | | |
+| 2-1 | Kuyruğa öğrenci ekleme | `2` → `1` → no, ad, kitap | Öğrenci sıranın sonuna eklenir | 2001 numaralı öğrenci 4. sıraya eklendi. | Geçti | Otomatik test |
+| 2-2 | Kuyruğu listeleme | `2` → `3` | Öğrenciler FIFO sırasıyla, sıra numarasıyla listelenir | 1001, 1002, 1003 ve 2001 numaralı öğrenciler 1–4 olarak listelendi. | Geçti | Otomatik test |
+| 2-3 | Dequeue | `2` → `2` | Baştaki öğrenciye "kitap verildi" mesajı, kayıt silinir | 1001 numaralı öğrenciye kitap verildi, sıranın başına 1002 geçti ve teslim geçmişe yazıldı. | Geçti | Otomatik test |
+| 2-4 | Boş kuyrukta Dequeue | Kuyruğu boşalt → `2` | "Kuyruk boş" mesajı | Üç öğrenci sırayla çıkarıldı. Dördüncü denemede kuyruğun boş olduğu bildirildi. | Geçti | Otomatik test |
+| 2-5 | Aynı öğrenci no | Kuyrukta olan no ile ekleme | Uyarı verilir | 1002 numarası için uyarı verildi. Kuyrukta üç öğrenci kaldı. | Geçti | Otomatik test |
+| 2-6 | Negatif öğrenci no | No: `-3` | Uyarı verilir | `-3` ve `0` için pozitif numara uyarısı verildi. Kuyrukta üç öğrenci kaldı. | Geçti | Otomatik test |
+| 2-7 | İşlem geçmişi | Modül 1'de kitap ekle → `2` → `4` | Eklenen kitap yığının en üstünde | Kataloğa eklenen 200 numaralı kitabın kaydı geçmişte ilk sırada gösterildi. | Geçti | Otomatik test |
+| 2-8 | Peek | `2` → `5` | En son işlem gösterilir, yığından çıkmaz | Son kayıt gösterildi. Listede aynı kayıt tepede, toplam kayıt sayısı iki kaldı. | Geçti | Otomatik test |
+| 2-9 | Pop | `2` → `6` | En son işlem çıkarılır ve gösterilir | Son kayıt gösterilip çıkarıldı. Bir önceki kayıt tepeye geçti ve sayaç bire düştü. | Geçti | Otomatik test |
+| 2-10 | Boş yığında Pop/Peek | Yığını boşalt → `5`, `6` | "Yığın boş" mesajı | İki örnek kayıt çıkarıldı. Peek ve Pop boş yığın uyarısı verdi. | Geçti | Otomatik test |
 
 ## Modül 3 – Sıralama ve Arama
 

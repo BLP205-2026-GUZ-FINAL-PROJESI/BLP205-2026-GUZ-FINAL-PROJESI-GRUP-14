@@ -37,7 +37,7 @@
 ## 3. Öğrenci
 
 - **Öğrenci No:** _
-- **GitHub kullanıcı adı:** _
+- **GitHub kullanıcı adı:** YakupGns
 - **Yazdığı dosyalar:** _
 - **Fonksiyonlar:** _
 - **Test ettiği bölümler:** _
