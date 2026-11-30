@@ -66,12 +66,12 @@ Derleme: `g++ -std=c++11 *.cpp -o kutuphane` → Çalıştırma: `./kutuphane`
 
 | No | Senaryo | Girdi | Beklenen | Gerçekleşen | Durum | Test eden |
 |---|---|---|---|---|---|---|
-| 3-1 | Bubble vs Insertion | `3` → `1` | Orijinal sıra, iki sıralama sonucu ve karşılaştırma tablosu | | | |
-| 3-2 | Quick Sort | `3` → `2` | Kitaplar ID'ye göre sıralı, sayaçlar gösterilir | | | |
-| 3-3 | Binary Search (var) | `3` → `2` → `105` | Adımlar ve "bulundu" mesajı | | | |
-| 3-4 | Binary Search (yok) | `3` → `2` → `999` | Adımlar ve "bulunamadı" mesajı | | | |
-| 3-5 | Boş katalog | Tüm kitapları sil → `3` → `1`, `2` | "Katalog boş" mesajı | | | |
-| 3-6 | Tek kitap | Tek kitap bırak → `3` → `1` | Anlaşılır mesaj | | | |
+| 3-1 | Bubble vs Insertion | `3` → `1` | Orijinal sıra, iki sıralama sonucu ve karşılaştırma tablosu | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
+| 3-2 | Quick Sort | `3` → `2` | Kitaplar ID'ye göre sıralı, sayaçlar gösterilir | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
+| 3-3 | Binary Search (var) | `3` → `2` → `105` | Adımlar ve "bulundu" mesajı | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
+| 3-4 | Binary Search (yok) | `3` → `2` → `999` | Adımlar ve "bulunamadı" mesajı | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
+| 3-5 | Boş katalog | Tüm kitapları sil → `3` → `1`, `2` | "Katalog boş" mesajı | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
+| 3-6 | Tek kitap | Tek kitap bırak → `3` → `1` | Anlaşılır mesaj | Derleme başarılı. Windows Uygulama Denetimi programı çalıştırmayı engelledi. | Bekliyor | |
 
 ## Modül 4 – Graf ve Kampüs Rotası
 
