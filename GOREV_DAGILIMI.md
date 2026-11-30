@@ -47,10 +47,10 @@
 
 - **Öğrenci No:** 202507012022
 - **GitHub kullanıcı adı:** yusufalltan
-- **Yazdığı dosyalar:** _
-- **Fonksiyonlar:** _
-- **Test ettiği bölümler:** _
-- **Ortak çalışmalar:** _
+- **Yazdığı dosyalar:** `modul3_siralama.cpp`
+- **Fonksiyonlar:** `kitaplariDiziyeAktar`, `kitapTakasEt`, `bubbleSortSayfa`, `insertionSortSayfa`, `diziYazdir`, `sayfaSiralamalariniKarsilastir`, `lomutoBolumle`, `quickSortId`, `binarySearchId`, `idSiralaVeAra`, `modul3Menu`
+- **Test ettiği bölümler:** Tüm proje C++11 ile uyarısız derlendi. Modül 3 çalışma zamanı senaryoları Windows Uygulama Denetimi nedeniyle bekliyor.
+- **Ortak çalışmalar:** Modül 1 katalog arayüzü ve ortak girdi işlevleri kullanılarak ana menüdeki Modül 3 girişi tamamlandı.
 
 ## 5. Öğrenci
 
