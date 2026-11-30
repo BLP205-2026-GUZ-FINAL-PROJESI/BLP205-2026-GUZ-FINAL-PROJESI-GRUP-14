@@ -49,7 +49,7 @@
 - **GitHub kullanıcı adı:** yusufalltan
 - **Yazdığı dosyalar:** `modul3_siralama.cpp`
 - **Fonksiyonlar:** `kitaplariDiziyeAktar`, `kitapTakasEt`, `bubbleSortSayfa`, `insertionSortSayfa`, `diziYazdir`, `sayfaSiralamalariniKarsilastir`, `lomutoBolumle`, `quickSortId`, `binarySearchId`, `idSiralaVeAra`, `modul3Menu`
-- **Test ettiği bölümler:** Tüm proje C++11 ile uyarısız derlendi. Modül 3 menüsünde sıralama, ID arama, boş katalog, tek kitap ve geçersiz girdi senaryoları çalıştırıldı. Yedi test geçti.
+- **Test ettiği bölümler:** Modül 3 menü testleri: 7/7 geçti.
 - **Ortak çalışmalar:** Modül 1 katalog arayüzü ve ortak girdi işlevleri kullanılarak ana menüdeki Modül 3 girişi tamamlandı.
 
 ## 5. Öğrenci
