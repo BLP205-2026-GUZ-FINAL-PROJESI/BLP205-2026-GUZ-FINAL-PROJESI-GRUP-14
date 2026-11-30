@@ -19,6 +19,19 @@ struct IslemDugumu {
 static IslemDugumu* top = nullptr;
 static int yiginSayisi = 0;
 
+struct OgrenciDugumu {
+    int ogrenciNo;
+    string adSoyad;
+    string istenenKitap;
+    OgrenciDugumu* next;
+};
+
+// Front siradaki ogrenciyi, rear ise en son eklenen ogrenciyi gosterir.
+// Bos kuyrukta ikisi de nullptr, dolu kuyrukta rear->next nullptr'dir.
+static OgrenciDugumu* front = nullptr;
+static OgrenciDugumu* rear = nullptr;
+static int kuyrukSayisi = 0;
+
 // Yeni dugumu eski tepeye baglayip top'u yeni dugume tasiriz.
 // Listenin kalanina dokunmadigimiz icin baglama islemi O(1).
 static void yiginPush(const string& aciklama)
@@ -63,7 +76,7 @@ static void yiginListele()
     }
 
     baslikYazdir("ISLEM GECMISI (LIFO)");
-    // Gecici bir isaretciyle tepeden asagi gideriz. Boylece top degismez.
+    // Gecici isaretciyle tepeden asagi her kaydi bir kez okuruz (O(n)).
     int sira = 1;
     for (const IslemDugumu* dugum = top; dugum != nullptr; dugum = dugum->next) {
         cout << "  " << sira << ". " << dugum->aciklama << "\n";
@@ -85,6 +98,107 @@ static void yiginTemizle()
     cout << "[OK] Islem gecmisi yigini: " << silinenSayi << " dugum silindi (delete).\n";
 }
 
+// Tekrar kontrolu mevcut kuyrukta yapilir (O(n)). Kitabini alip siradan
+// cikan bir ogrenci daha sonra yeniden kuyruga girebilir.
+static bool kuyruktaOgrenciVar(int ogrenciNo)
+{
+    for (const OgrenciDugumu* dugum = front; dugum != nullptr; dugum = dugum->next) {
+        if (dugum->ogrenciNo == ogrenciNo) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Rear'i tuttugumuz icin gecerli bir kaydi kuyrugun sonuna baglamak O(1).
+static void kuyrugaEkle(int ogrenciNo, const string& adSoyad, const string& istenenKitap)
+{
+    OgrenciDugumu* dugum = new OgrenciDugumu{ogrenciNo, adSoyad, istenenKitap, nullptr};
+    if (rear == nullptr) {
+        front = dugum;       // Bos kuyruktaki ilk dugum iki ucu da olusturur.
+    } else {
+        rear->next = dugum;  // Eski son dugum artik yeni dugume bagli.
+    }
+    rear = dugum;
+    kuyrukSayisi++;
+}
+
+static void kuyruktanCikar()
+{
+    if (front == nullptr) {
+        cout << "[!] Odunc kuyrugu bos. Sirada ogrenci yok.\n";
+        return;
+    }
+
+    OgrenciDugumu* siradaki = front;
+    // Ekran ve yigin ayni teslim bilgisini kullanir. Metni, ogrencinin
+    // dugumu hala bellekteyken hazirlayip gecmise ekleriz.
+    const string aciklama = "Kitap verildi: \"" + siradaki->istenenKitap + "\" -> "
+                          + siradaki->adSoyad + " (No: " + to_string(siradaki->ogrenciNo) + ")";
+    islemKaydet(aciklama);
+
+    // Ilk gelen ogrenci front'tadir. Bir sonraki dugumu basa almak O(1).
+    front = siradaki->next;
+    if (front == nullptr) {
+        rear = nullptr;  // Son ogrenci cikinca rear da silinen dugumden ayrilir.
+    }
+    delete siradaki;
+    kuyrukSayisi--;
+    cout << "[OK] " << aciklama << ".\n";
+}
+
+static void kuyruguListele()
+{
+    if (front == nullptr) {
+        cout << "[!] Odunc kuyrugu bos. Listelenecek ogrenci yok.\n";
+        return;
+    }
+
+    baslikYazdir("ODUNC BEKLEME SIRASI (FIFO)");
+    // Front'tan basladigimiz icin en uzun suredir bekleyen ogrenci once yazilir.
+    int sira = 1;
+    for (const OgrenciDugumu* dugum = front; dugum != nullptr; dugum = dugum->next) {
+        cout << "  " << sira << ". " << dugum->ogrenciNo << " - " << dugum->adSoyad
+             << " | Kitap: " << dugum->istenenKitap << "\n";
+        sira++;
+    }
+    cout << "Toplam bekleyen ogrenci: " << kuyrukSayisi << "\n";
+}
+
+static void kuyrukTemizle()
+{
+    int silinenSayi = kuyrukSayisi;
+    // Temizlikte teslim islemi yapilmaz. Her dugumun next'ini alip o dugumu sileriz.
+    while (front != nullptr) {
+        OgrenciDugumu* silinen = front;
+        front = silinen->next;
+        delete silinen;
+    }
+    rear = nullptr;
+    kuyrukSayisi = 0;
+    cout << "[OK] Odunc kuyrugu: " << silinenSayi << " dugum silindi (delete).\n";
+}
+
+static void menuKuyrugaEkle()
+{
+    baslikYazdir("ODUNC SIRASINA OGRENCI EKLE");
+    int ogrenciNo = tamSayiOku("Ogrenci no: ");
+    if (ogrenciNo <= 0) {
+        cout << "[!] Ogrenci no pozitif olmali.\n";
+        return;
+    }
+    if (kuyruktaOgrenciVar(ogrenciNo)) {
+        cout << "[!] " << ogrenciNo << " numarali ogrenci zaten kuyrukta.\n";
+        return;
+    }
+
+    // Numara gecerliyse kalan bilgileri alir, sonra dugumu olustururuz.
+    string adSoyad = metinOku("Ad soyad: ");
+    string istenenKitap = metinOku("Istenen kitap: ");
+    kuyrugaEkle(ogrenciNo, adSoyad, istenenKitap);
+    cout << "[+] " << adSoyad << " odunc sirasina eklendi. Sira no: " << kuyrukSayisi << "\n";
+}
+
 void islemKaydet(const string& aciklama)
 {
     // Katalog menusu kitap ekleme ve silme islemlerinden sonra burayi cagirir.
@@ -95,6 +209,9 @@ void modul2OrnekVeriYukle()
 {
     islemKaydet("Ornek islem: Katalog listelendi.");
     islemKaydet("Ornek islem: Katalog analizi yapildi.");
+    kuyrugaEkle(1001, "Deniz Kaya", "Kucuk Prens");
+    kuyrugaEkle(1002, "Ece Aydin", "Seker Portakali");
+    kuyrugaEkle(1003, "Mert Arslan", "Kurk Mantolu Madonna");
 }
 
 void modul2Menu()
@@ -112,11 +229,9 @@ void modul2Menu()
 
         int secim = tamSayiOku("Seciminiz: ");
         switch (secim) {
-            case 1:
-            case 2:
-            case 3:
-                cout << "[!] Kuyruk sonraki adimda eklenecek.\n";
-                break;
+            case 1: menuKuyrugaEkle(); break;
+            case 2: kuyruktanCikar(); break;
+            case 3: kuyruguListele(); break;
             case 4: yiginListele(); break;
             case 5: yiginPeek(); break;
             case 6: yiginPop(); break;
@@ -130,4 +245,5 @@ void modul2Menu()
 void modul2Temizle()
 {
     yiginTemizle();
+    kuyrukTemizle();
 }
