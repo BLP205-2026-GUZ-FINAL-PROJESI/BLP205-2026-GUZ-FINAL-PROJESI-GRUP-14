@@ -114,6 +114,87 @@ void sayfaSiralamalariniKarsilastir()
          << insertionSayac.hareket << " kaydirma\n";
     cout.flags(eskiBicim);
 }
+
+int lomutoBolumle(Kitap dizi[], int sol, int sag, Sayac& sayac)
+{
+    const int pivot = dizi[sag].id;
+    int sinir = sol;
+    for (int i = sol; i < sag; ++i) {
+        ++sayac.karsilastirma;
+        if (dizi[i].id <= pivot) {
+            // Bir elemani kendisiyle takas etmiyoruz.
+            if (sinir != i) {
+                kitapTakasEt(dizi[sinir], dizi[i]);
+                ++sayac.hareket;
+            }
+            ++sinir;
+        }
+    }
+    if (sinir != sag) {
+        kitapTakasEt(dizi[sinir], dizi[sag]);
+        ++sayac.hareket;
+    }
+    return sinir;
+}
+
+void quickSortId(Kitap dizi[], int sol, int sag, Sayac& sayac)
+{
+    if (sol >= sag) {
+        return;
+    }
+    const int pivotIndisi = lomutoBolumle(dizi, sol, sag, sayac);
+    quickSortId(dizi, sol, pivotIndisi - 1, sayac);
+    quickSortId(dizi, pivotIndisi + 1, sag, sayac);
+}
+
+void binarySearchId(const Kitap dizi[], int boyut, int hedefId)
+{
+    int sol = 0;
+    int sag = boyut - 1;
+    int adim = 0;
+    while (sol <= sag) {
+        const int orta = sol + (sag - sol) / 2;
+        const int bakilanId = dizi[orta].id;
+        cout << "Adim " << ++adim << ": sol=" << sol << ", orta=" << orta
+             << ", sag=" << sag << ", bakilan ID=" << bakilanId << '\n';
+        if (bakilanId == hedefId) {
+            cout << "[OK] ID " << hedefId << " bulundu. Toplam adim: " << adim << '\n';
+            kitapTabloBasligiYazdir();
+            kitapYazdir(dizi[orta]);
+            return;
+        }
+        if (bakilanId < hedefId) {
+            sol = orta + 1;
+        } else {
+            sag = orta - 1;
+        }
+    }
+    cout << "[!] ID " << hedefId << " bulunamadi. Toplam adim: " << adim << '\n';
+}
+
+void idSiralaVeAra()
+{
+    const int boyut = katalogBoyutu();
+    if (boyut == 0) {
+        cout << "[!] Katalog bos. Aranacak kitap yok.\n";
+        return;
+    }
+
+    // Ortak girdi kodu EOF'ta exit() cagirir. Statik sahip, o cikista da diziyi siler.
+    static unique_ptr<Kitap[]> dizi;
+    dizi.reset(kitaplariDiziyeAktar(boyut));
+    Sayac sayac;
+    quickSortId(dizi.get(), 0, boyut - 1, sayac);
+    diziYazdir(dizi.get(), boyut, "Quick Sort sonucu (ID sirasi)");
+    cout << "Karsilastirma: " << sayac.karsilastirma
+         << " | Takas: " << sayac.hareket << '\n';
+
+    do {
+        const int hedefId = tamSayiOku("Aranacak kitap ID'si: ");
+        binarySearchId(dizi.get(), boyut, hedefId);
+    } while (tamSayiOku("Baska ID aramak ister misiniz? (1: Evet, 0: Hayir): ", 0, 1) == 1);
+    dizi.reset();
+}
 }
 
 void modul3Menu()
@@ -129,7 +210,7 @@ void modul3Menu()
             sayfaSiralamalariniKarsilastir();
             break;
         case 2:
-            cout << "[!] Bu secenek sonraki adimda eklenecek.\n";
+            idSiralaVeAra();
             break;
         case 0:
             return;
