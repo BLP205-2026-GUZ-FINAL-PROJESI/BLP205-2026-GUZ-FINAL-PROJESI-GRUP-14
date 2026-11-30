@@ -45,8 +45,8 @@
 
 ## 4. Öğrenci
 
-- **Öğrenci No:** _
-- **GitHub kullanıcı adı:** _
+- **Öğrenci No:** 202507012022
+- **GitHub kullanıcı adı:** yusufalltan
 - **Yazdığı dosyalar:** _
 - **Fonksiyonlar:** _
 - **Test ettiği bölümler:** _
