@@ -58,6 +58,19 @@ void yolEkle(int a, int b, int metre)
     komsulukMatrisi[b][a] = metre;
 }
 
+// Birim numarasini kullanicidan alir ve 0..5 araliginda dogrular.
+// Gecerliyse numarayi, degilse -1 dondurur (cagiran islem -1'de islemi iptal eder).
+int birimNoOku(const string& mesaj)
+{
+    const int no = tamSayiOku(mesaj);
+    if (no < 0 || no >= BIRIM_SAYISI) {
+        cout << "[!] Gecersiz bina numarasi. 0 ile " << (BIRIM_SAYISI - 1)
+             << " arasinda bir deger girin.\n";
+        return -1;
+    }
+    return no;
+}
+
 // Birim numaralarini ve adlarini listeler. Kullanici hangi no neye karsilik
 // geliyor gormeden secim yapmasin diye menu islemlerinin basinda cagrilir.
 void birimleriListele()
@@ -108,6 +121,77 @@ void matrisiYazdir()
     cout << "\n";
 }
 
+// BFS (Breadth-First Search / Genislik Oncelikli Arama).
+// Baslangic biriminden baslar; once tum dogrudan komsulari, sonra onlarin
+// komsularini ziyaret eder. "Katman katman" yayilma icin FIFO bir kuyruk gerekir.
+// STL yasak oldugu icin kuyrugu basit bir dizi + iki indis ile kendimiz yazdik.
+// ziyaret[]: bir birimi kuyruga ikinci kez koymayi (sonsuz donguyu) engeller.
+void bfsGezinme(int baslangic)
+{
+    bool ziyaret[BIRIM_SAYISI] = {false};
+
+    // Dizi tabanli kuyruk: kuyruk[bas..son-1] siradaki birimleri tutar.
+    // bas kuyrugun onu (cikis), son kuyrugun arkasi (giris) indisidir.
+    int kuyruk[BIRIM_SAYISI];
+    int bas = 0;
+    int son = 0;
+
+    // Baslangici kuyruga koy ve ziyaret edildi olarak isaretle (enqueue).
+    kuyruk[son++] = baslangic;
+    ziyaret[baslangic] = true;
+
+    cout << "BFS ziyaret sirasi (" << BIRIM_ADLARI[baslangic] << "'den): ";
+    bool ilk = true;
+    while (bas < son) {
+        const int simdiki = kuyruk[bas++];   // dequeue: kuyrugun onunden al.
+
+        if (!ilk) {
+            cout << " -> ";
+        }
+        cout << BIRIM_ADLARI[simdiki];
+        ilk = false;
+
+        // Komsulari kucuk indisten buyuge tara ki sonuc her zaman ayni olsun.
+        for (int komsu = 0; komsu < BIRIM_SAYISI; ++komsu) {
+            if (komsulukMatrisi[simdiki][komsu] != YOL_YOK && !ziyaret[komsu]) {
+                ziyaret[komsu] = true;       // Tekrar eklenmesini onle.
+                kuyruk[son++] = komsu;       // enqueue: kuyrugun arkasina ekle.
+            }
+        }
+    }
+    cout << "\n";
+}
+
+// DFS'nin ozyinelemeli cekirdegi. Bir birime girer, onu yazdirir ve ilk
+// ziyaret edilmemis komsusuna "dalar"; o dal bitince bir sonraki komsuya gecer.
+// Ozyineleme yiginin (call stack) kendisi LIFO davranisini saglar.
+void dfsGez(int simdiki, bool ziyaret[], bool& ilk)
+{
+    ziyaret[simdiki] = true;
+    if (!ilk) {
+        cout << " -> ";
+    }
+    cout << BIRIM_ADLARI[simdiki];
+    ilk = false;
+
+    // Komsulari kucuk indisten buyuge tara (tahmin edilebilir sira).
+    for (int komsu = 0; komsu < BIRIM_SAYISI; ++komsu) {
+        if (komsulukMatrisi[simdiki][komsu] != YOL_YOK && !ziyaret[komsu]) {
+            dfsGez(komsu, ziyaret, ilk);     // Bu komsudan derinlemesine devam et.
+        }
+    }
+}
+
+// DFS (Depth-First Search / Derinlik Oncelikli Arama) baslaticisi.
+void dfsGezinme(int baslangic)
+{
+    bool ziyaret[BIRIM_SAYISI] = {false};
+    bool ilk = true;
+    cout << "DFS ziyaret sirasi (" << BIRIM_ADLARI[baslangic] << "'den): ";
+    dfsGez(baslangic, ziyaret, ilk);
+    cout << "\n";
+}
+
 } // namespace
 
 // Acilista (main icinden) bir kez cagrilir ve kampus haritasini kurar.
@@ -142,8 +226,22 @@ void modul4Menu()
                 birimleriListele();
                 matrisiYazdir();
                 break;
-            case 2:
-            case 3:
+            case 2: {
+                birimleriListele();
+                const int baslangic = birimNoOku("BFS baslangic birimi no: ");
+                if (baslangic != -1) {
+                    bfsGezinme(baslangic);
+                }
+                break;
+            }
+            case 3: {
+                birimleriListele();
+                const int baslangic = birimNoOku("DFS baslangic birimi no: ");
+                if (baslangic != -1) {
+                    dfsGezinme(baslangic);
+                }
+                break;
+            }
             case 4:
                 cout << "[i] Bu secenek sonraki adimda eklenecek.\n";
                 break;
