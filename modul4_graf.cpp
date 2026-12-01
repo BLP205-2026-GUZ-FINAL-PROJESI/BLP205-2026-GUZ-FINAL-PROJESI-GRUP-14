@@ -192,6 +192,86 @@ void dfsGezinme(int baslangic)
     cout << "\n";
 }
 
+// "Sonsuz" mesafe: hic ulasilmamis birimleri isaretler. Gercek mesafeler
+// (en fazla 6 birim x birkac yuz metre) bunun yanina bile yaklasamaz.
+const int SONSUZ = 1000000000;
+
+// Dijkstra en kisa yol algoritmasi (O(V^2), komsuluk matrisi surumu).
+// Negatif agirlik olmadigi surece, baslangictan her birime giden en kisa
+// (toplam en az metreli) yolu bulur. Burada baslangic -> hedef rotasini cizer.
+//   mesafe[i] : baslangictan i'ye bulunan en kisa mesafe (basta SONSUZ)
+//   ziyaret[i]: i'nin en kisa mesafesi kesinlesti mi
+//   onceki[i] : en kisa yolda i'den hemen onceki birim (rotayi geri kurmak icin)
+void dijkstraEnKisaRota(int baslangic, int hedef)
+{
+    int mesafe[BIRIM_SAYISI];
+    bool ziyaret[BIRIM_SAYISI];
+    int onceki[BIRIM_SAYISI];
+
+    // Baslangic durumu: her yer sonsuz uzaklikta, hicbir yer ziyaret edilmemis.
+    for (int i = 0; i < BIRIM_SAYISI; ++i) {
+        mesafe[i] = SONSUZ;
+        ziyaret[i] = false;
+        onceki[i] = -1;        // -1 = oncesi yok (henuz yol bulunmadi).
+    }
+    mesafe[baslangic] = 0;     // Baslangicin kendine mesafesi sifir.
+
+    // Her turda, mesafesi kesinlesmemis birimlerden en yakinini sec.
+    for (int adim = 0; adim < BIRIM_SAYISI; ++adim) {
+        int en = -1;
+        for (int i = 0; i < BIRIM_SAYISI; ++i) {
+            if (!ziyaret[i] && (en == -1 || mesafe[i] < mesafe[en])) {
+                en = i;
+            }
+        }
+
+        // Kalan birimlerin hepsi erisilemez ise (hedefe yol yok) dur.
+        if (en == -1 || mesafe[en] == SONSUZ) {
+            break;
+        }
+        ziyaret[en] = true;    // Bu birimin en kisa mesafesi artik kesin.
+
+        // Secilen birim uzerinden komsularina daha kisa yol var mi? ("gevsetme")
+        for (int komsu = 0; komsu < BIRIM_SAYISI; ++komsu) {
+            const int kenar = komsulukMatrisi[en][komsu];
+            if (kenar != YOL_YOK && !ziyaret[komsu]
+                && mesafe[en] + kenar < mesafe[komsu]) {
+                mesafe[komsu] = mesafe[en] + kenar;   // Daha kisa yol bulundu.
+                onceki[komsu] = en;                   // Bu yolda komsu'dan onceki = en.
+                cout << "  [guncelleme] " << BIRIM_ADLARI[komsu]
+                     << " icin yeni en kisa mesafe: " << mesafe[komsu]
+                     << " m (" << BIRIM_ADLARI[en] << " uzerinden)\n";
+            }
+        }
+    }
+
+    // Hedefe hic ulasilamadiysa mesafe[hedef] hala SONSUZ'dur.
+    if (mesafe[hedef] == SONSUZ) {
+        cout << "[!] " << BIRIM_ADLARI[baslangic] << " -> " << BIRIM_ADLARI[hedef]
+             << " arasinda yol bulunamadi.\n";
+        return;
+    }
+
+    // Rotayi onceki[] dizisinden hedeften baslangica dogru geri kurup
+    // sonra ters cevirerek baslangictan hedefe sirayla yazdiriyoruz.
+    int rota[BIRIM_SAYISI];
+    int uzunluk = 0;
+    for (int b = hedef; b != -1; b = onceki[b]) {
+        rota[uzunluk++] = b;
+    }
+
+    baslikYazdir("EN KISA ROTA (DIJKSTRA)");
+    cout << "Toplam mesafe: " << mesafe[hedef] << " metre\n";
+    cout << "Rota: ";
+    for (int i = uzunluk - 1; i >= 0; --i) {
+        cout << BIRIM_ADLARI[rota[i]];
+        if (i > 0) {
+            cout << " -> ";
+        }
+    }
+    cout << "\n";
+}
+
 } // namespace
 
 // Acilista (main icinden) bir kez cagrilir ve kampus haritasini kurar.
@@ -242,9 +322,24 @@ void modul4Menu()
                 }
                 break;
             }
-            case 4:
-                cout << "[i] Bu secenek sonraki adimda eklenecek.\n";
+            case 4: {
+                birimleriListele();
+                const int baslangic = birimNoOku("Baslangic birimi no: ");
+                if (baslangic == -1) {
+                    break;
+                }
+                const int hedef = birimNoOku("Hedef birim no: ");
+                if (hedef == -1) {
+                    break;
+                }
+                if (baslangic == hedef) {
+                    cout << "[i] Baslangic ve hedef ayni birim: "
+                         << BIRIM_ADLARI[hedef] << ". Mesafe: 0 metre.\n";
+                    break;
+                }
+                dijkstraEnKisaRota(baslangic, hedef);
                 break;
+            }
             case 0:
                 return;
             default:
