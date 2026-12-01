@@ -2,6 +2,16 @@
 //  modul2_yigin_kuyruk.cpp
 //  Modul 2: Yigin (islem gecmisi) ve kuyruk (odunc bekleme sirasi)
 //  Sorumlu: 3. Ogrenci
+//
+//  Iki veri yapisini de STL kullanmadan bagli liste ile kendimiz yazdik:
+//    - Yigin (Stack, LIFO): son yapilan islem ilk cikar. Islem gecmisi icin.
+//    - Kuyruk (Queue, FIFO): ilk gelen ogrenci ilk alir. Odunc bekleme sirasi.
+//
+//  Islemler ve zaman karmasikliklari (n = o yapidaki dugum sayisi):
+//    Yigin push / pop / peek ...... O(1)  (hep tepeden islem)
+//    Kuyruk enqueue / dequeue ..... O(1)  (front ve rear isaretcileri sayesinde)
+//    Yiginda/kuyrukta tekrar kontrol
+//    ve listeleme ................. O(n)  (tum dugumleri gezer)
 // ============================================================================
 #include "modul2_yigin_kuyruk.h"
 #include "ortak.h"
@@ -10,8 +20,9 @@
 
 using namespace std;
 
+// Yigin dugumu: bir islem kaydini ve kendinden onceki kayda baglantiyi tutar.
 struct IslemDugumu {
-    string aciklama;
+    string aciklama;     // Islemin metni (ornek: "Kitap eklendi: ...")
     IslemDugumu* next;   // Gecmisteki bir onceki islem
 };
 
@@ -19,11 +30,13 @@ struct IslemDugumu {
 static IslemDugumu* top = nullptr;
 static int yiginSayisi = 0;
 
+// Kuyruk dugumu: bekleyen bir ogrencinin bilgisini ve siradaki sonraki
+// ogrenciye baglantiyi tutar.
 struct OgrenciDugumu {
-    int ogrenciNo;
-    string adSoyad;
-    string istenenKitap;
-    OgrenciDugumu* next;
+    int ogrenciNo;        // Ogrenci numarasi (tekrar kontrolunde anahtar)
+    string adSoyad;       // Ogrencinin adi soyadi
+    string istenenKitap;  // Bekledigi kitabin adi
+    OgrenciDugumu* next;  // Siradaki bir sonraki ogrenci
 };
 
 // Front siradaki ogrenciyi, rear ise en son eklenen ogrenciyi gosterir.
@@ -205,6 +218,8 @@ void islemKaydet(const string& aciklama)
     yiginPush(aciklama);
 }
 
+// Acilista (main icinden) bir kez cagrilir: yigina iki ornek islem iter ve
+// kuyruga uc ornek ogrenci ekler. Boylece menu bos veriyle acilmaz.
 void modul2OrnekVeriYukle()
 {
     islemKaydet("Ornek islem: Katalog listelendi.");
@@ -214,6 +229,8 @@ void modul2OrnekVeriYukle()
     kuyrugaEkle(1003, "Mert Arslan", "Kurk Mantolu Madonna");
 }
 
+// Modul 2 ana menusu. Kuyruk islemleri (1-3) ve yigin islemleri (4-6) buradan
+// cagrilir. Kullanici 0 secene kadar doner.
 void modul2Menu()
 {
     while (true) {
@@ -242,6 +259,8 @@ void modul2Menu()
     }
 }
 
+// Cikista (main icinden) cagrilir: hem yigini hem kuyrugu bosaltir ki
+// new ile ayrilan tum dugumler delete edilsin (bellek sizmasi olmasin).
 void modul2Temizle()
 {
     yiginTemizle();
