@@ -158,4 +158,12 @@ Test senaryoları ve sonuçları: [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md)
 
 ## Ekran Görüntüleri
 
-_(Teslimden önce `ekran_goruntuleri/` klasörüne eklenecek.)_
+Programın çalışan hâlinden alınan ekran görüntüleri [`ekran_goruntuleri/`](ekran_goruntuleri/) klasöründedir:
+
+| Dosya | İçerik |
+|---|---|
+| `01_ana_menu.png` | Açılış ve ana menü |
+| `02_modul1_katalog.png` | Modül 1 – Kitap kataloğu menüsü |
+| `03_modul2_kuyruk_yigin.png` | Modül 2 – Ödünç kuyruğu (dequeue) ve işlem geçmişi yığını |
+| `04_modul3_siralama_arama.png` | Modül 3 – Quick Sort ve Binary Search (ID 105 bulundu) |
+| `05_modul4_dijkstra.png` | Modül 4 – Dijkstra ile en kısa rota |
