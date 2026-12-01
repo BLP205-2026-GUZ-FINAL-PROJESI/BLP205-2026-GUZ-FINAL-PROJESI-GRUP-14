@@ -3,28 +3,161 @@
 //  Modul 4: Kampus rota analizi (graf)
 //  Sorumlu: 5. Ogrenci
 //
-//  SABLON: Bu dosya su an sadece derlenebilsin diye bos fonksiyonlar iceriyor.
-//  5. ogrenci bu dosyayi dolduracak.
+//  Kampusu yonsuz, agirlikli bir graf olarak modelliyoruz:
+//    - Dugumler (vertex)  : 6 kampus birimi (0..5)
+//    - Kenarlar (edge)    : birimler arasi yurunebilir yollar
+//    - Agirlik (weight)   : yolun metre cinsinden uzunlugu
+//  Grafi 2 boyutlu bir "komsuluk matrisi" (adjacency matrix) ile tutuyoruz.
+//
+//  Yapilan islemler ve zaman karmasikliklari (V = birim sayisi = 6):
+//    Komsuluk matrisini yazdir ... O(V^2)
+//    BFS / DFS gezinme ........... O(V^2)  (matris her dugumde V komsu tarar)
+//    Dijkstra en kisa yol ........ O(V^2)
 // ============================================================================
 #include "modul4_graf.h"
-#include "ortak.h"   // tamSayiOku()
+#include "ortak.h"   // tamSayiOku(), baslikYazdir(), cizgiCiz()
 
 #include <iostream>
 
 using namespace std;
 
+namespace {
+
+// Kampusteki birim (dugum) sayisi. Matrisin ve tum yardimci dizilerin boyutu.
+const int BIRIM_SAYISI = 6;
+
+// 0 = dogrudan yol yok. Gercek yollarda mesafe her zaman pozitif oldugu icin
+// 0'i "kenar yok" isareti olarak guvenle kullanabiliyoruz.
+const int YOL_YOK = 0;
+
+// Birimlerin tam adlari. Indis = birim numarasi (0..5).
+const char* const BIRIM_ADLARI[BIRIM_SAYISI] = {
+    "Merkez Kutuphane",
+    "MYO Bilgisayar Laboratuvari",
+    "Muhendislik Binasi",
+    "Ogrenci Isleri",
+    "Yemekhane ve Sosyal Alan",
+    "Konferans Salonu"
+};
+
+// Matris tablosunu dar tutmak icin kisa kodlar. Indis = birim numarasi.
+const char* const BIRIM_KISALTMA[BIRIM_SAYISI] = {
+    "MK", "BL", "MB", "OI", "YS", "KS"
+};
+
+// Komsuluk matrisi: komsulukMatrisi[a][b] = a ile b arasindaki yolun metresi.
+// Yonsuz graf oldugu icin matris simetriktir: [a][b] her zaman [b][a]'ya esit.
+// Statik oldugu icin program boyunca tek kopya yasar, acilista otomatik 0'lanir.
+int komsulukMatrisi[BIRIM_SAYISI][BIRIM_SAYISI];
+
+// Iki birim arasina cift yonlu (simetrik) yol ekler.
+// Tek cagri ile hem [a][b] hem [b][a] dolar; boylece matris simetrik kalir.
+void yolEkle(int a, int b, int metre)
+{
+    komsulukMatrisi[a][b] = metre;
+    komsulukMatrisi[b][a] = metre;
+}
+
+// Birim numaralarini ve adlarini listeler. Kullanici hangi no neye karsilik
+// geliyor gormeden secim yapmasin diye menu islemlerinin basinda cagrilir.
+void birimleriListele()
+{
+    baslikYazdir("KAMPUS BIRIMLERI");
+    for (int i = 0; i < BIRIM_SAYISI; ++i) {
+        cout << "  " << i << " - " << BIRIM_ADLARI[i]
+             << " (" << BIRIM_KISALTMA[i] << ")\n";
+    }
+}
+
+// Komsuluk matrisini basligi ve satir/sutun kisaltmalariyla tablo olarak yazar.
+// Her hucre iki birim arasindaki mesafeyi, '.' ise dogrudan yol olmadigini gosterir.
+void matrisiYazdir()
+{
+    baslikYazdir("KOMSULUK MATRISI (metre)");
+
+    // Ust satir: sutun basliklari (birim kisaltmalari).
+    cout << "      ";
+    for (int j = 0; j < BIRIM_SAYISI; ++j) {
+        cout << " " << BIRIM_KISALTMA[j] << "  ";
+    }
+    cout << "\n";
+
+    // Her satir bir birimin diger tum birimlere olan mesafesini icerir.
+    for (int i = 0; i < BIRIM_SAYISI; ++i) {
+        cout << "  " << BIRIM_KISALTMA[i] << " ";
+        for (int j = 0; j < BIRIM_SAYISI; ++j) {
+            if (komsulukMatrisi[i][j] == YOL_YOK) {
+                cout << "   . ";          // Dogrudan yol yok (ya da i == j).
+            } else {
+                cout.width(4);
+                cout << komsulukMatrisi[i][j] << " ";
+            }
+        }
+        cout << "\n";
+    }
+
+    // Kisaltmalarin acilimi, tablonun altinda hatirlatilir.
+    cizgiCiz();
+    cout << "Kisaltmalar: ";
+    for (int i = 0; i < BIRIM_SAYISI; ++i) {
+        cout << BIRIM_KISALTMA[i] << "=" << BIRIM_ADLARI[i];
+        if (i < BIRIM_SAYISI - 1) {
+            cout << ", ";
+        }
+    }
+    cout << "\n";
+}
+
+} // namespace
+
+// Acilista (main icinden) bir kez cagrilir ve kampus haritasini kurar.
+// Mesafeler gercekci secildi; her birimin en az iki komsusu var ve graf baglantili.
 void modul4OrnekVeriYukle()
 {
-    // TODO (5. ogrenci): 6 kampus birimi ve komsuluk matrisini doldur.
+    yolEkle(0, 1, 120);   // Merkez Kutuphane   - MYO Bilgisayar Lab.
+    yolEkle(0, 2, 200);   // Merkez Kutuphane   - Muhendislik Binasi
+    yolEkle(0, 4, 150);   // Merkez Kutuphane   - Yemekhane
+    yolEkle(1, 2, 90);    // Bilgisayar Lab.    - Muhendislik Binasi
+    yolEkle(1, 3, 160);   // Bilgisayar Lab.    - Ogrenci Isleri
+    yolEkle(2, 5, 110);   // Muhendislik Binasi - Konferans Salonu
+    yolEkle(3, 4, 130);   // Ogrenci Isleri     - Yemekhane
+    yolEkle(3, 5, 170);   // Ogrenci Isleri     - Konferans Salonu
+    yolEkle(4, 5, 140);   // Yemekhane          - Konferans Salonu
 }
 
+// Modul 4 ana menusu. Kullanici 0 secene kadar doner.
 void modul4Menu()
 {
-    // TODO (5. ogrenci): 1. Komsuluk matrisi, 2. BFS, 3. DFS, 4. Dijkstra
-    cout << "\n[!] Modul 4 (Graf ve Kampus Rotasi) henuz eklenmedi (5. ogrenci).\n";
+    while (true) {
+        baslikYazdir("MODUL 4 - KAMPUS ROTA ANALIZI (GRAF)");
+        cout << "  1. Kampus Binalari Komsuluk Matrisini Goruntule (2B Dizi)\n"
+             << "  2. Graf BFS (Genislik Oncelikli Arama) Gezinmesi\n"
+             << "  3. Graf DFS (Derinlik Oncelikli Arama) Gezinmesi\n"
+             << "  4. Iki Kampus Binasi Arasi En Kisa Rota (Dijkstra Algoritmasi)\n"
+             << "  0. Ana Menuye Don\n";
+        cizgiCiz();
+
+        switch (tamSayiOku("Seciminiz: ")) {
+            case 1:
+                birimleriListele();
+                matrisiYazdir();
+                break;
+            case 2:
+            case 3:
+            case 4:
+                cout << "[i] Bu secenek sonraki adimda eklenecek.\n";
+                break;
+            case 0:
+                return;
+            default:
+                cout << "[!] Gecersiz secim. Lutfen 0-4 arasinda bir deger girin.\n";
+        }
+    }
 }
 
+// Cikista (main icinden) cagrilir. Komsuluk matrisi statik bir dizi oldugu icin
+// new/delete ile bellek ayirmadik; dizi program sonunda otomatik serbest kalir.
+// Bu yuzden burada elle temizlenecek bir sey yok.
 void modul4Temizle()
 {
-    // TODO (5. ogrenci): statik dizi kullaniliyorsa bos kalabilir (nedenini yaz).
 }
