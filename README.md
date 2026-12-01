@@ -81,7 +81,34 @@ _(Modüller tamamlandığında doldurulacak.)_
 
 ## Kampüs Modeli
 
-_(5. öğrenci tarafından doldurulacak: birimler ve mesafeler tablosu.)_
+Modül 4, kampüsü **yönsüz ve ağırlıklı bir graf** olarak modeller. Her kampüs birimi grafın bir düğümü, birimler arasındaki yürünebilir yollar ise kenarlarıdır. Kenar ağırlıkları metre cinsinden yürüme mesafesidir. Graf, `6 × 6` boyutunda bir **komşuluk matrisi** (`int komsulukMatrisi[6][6]`) ile tutulur; `0` değeri iki birim arasında doğrudan yol olmadığını gösterir. Matris simetriktir (`[a][b] == [b][a]`).
+
+### Birimler (düğümler)
+
+| No | Birim | Kısaltma |
+|---|---|---|
+| 0 | Merkez Kütüphane | MK |
+| 1 | MYO Bilgisayar Laboratuvarı | BL |
+| 2 | Mühendislik Binası | MB |
+| 3 | Öğrenci İşleri | OI |
+| 4 | Yemekhane ve Sosyal Alan | YS |
+| 5 | Konferans Salonu | KS |
+
+### Yollar (kenarlar) ve mesafeler
+
+| Birim A | Birim B | Mesafe (m) |
+|---|---|---|
+| Merkez Kütüphane (0) | MYO Bilgisayar Lab. (1) | 120 |
+| Merkez Kütüphane (0) | Mühendislik Binası (2) | 200 |
+| Merkez Kütüphane (0) | Yemekhane (4) | 150 |
+| MYO Bilgisayar Lab. (1) | Mühendislik Binası (2) | 90 |
+| MYO Bilgisayar Lab. (1) | Öğrenci İşleri (3) | 160 |
+| Mühendislik Binası (2) | Konferans Salonu (5) | 110 |
+| Öğrenci İşleri (3) | Yemekhane (4) | 130 |
+| Öğrenci İşleri (3) | Konferans Salonu (5) | 170 |
+| Yemekhane (4) | Konferans Salonu (5) | 140 |
+
+Her birimin en az iki komşusu vardır ve graf bağlantılıdır (her birimden her birime bir yol bulunur). Bu model üzerinde Modül 4; komşuluk matrisini görüntüleme, **BFS** (genişlik öncelikli) ve **DFS** (derinlik öncelikli) gezinme ile iki birim arası **Dijkstra** en kısa rotasını sunar. Örneğin Merkez Kütüphane (0) → Konferans Salonu (5) en kısa rotası `Merkez Kütüphane → Yemekhane → Konferans Salonu` ve toplam **290 metredir**.
 
 ## Bilinen Sınırlılıklar
 
