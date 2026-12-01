@@ -1,4 +1,8 @@
-// Modul 3: Katalog kopyalari uzerinde siralama ve arama.
+// ============================================================================
+//  modul3_siralama.cpp
+//  Modul 3: Katalog kopyalari uzerinde siralama ve arama
+//  Sorumlu: 4. Ogrenci
+// ============================================================================
 #include "modul3_siralama.h"
 #include "modul1_kitap.h"
 #include "ortak.h"
@@ -200,10 +204,11 @@ void idSiralaVeAra()
 void modul3Menu()
 {
     while (true) {
-        baslikYazdir("Modul 3 - Siralama ve Arama");
-        cout << "1. Bubble Sort vs Insertion Sort (Sayfa Sayisina Gore)\n"
-             << "2. Quick Sort (ID'ye Gore) ve Binary Search (Ikili Arama)\n"
-             << "0. Ana Menuye Don\n";
+        baslikYazdir("MODUL 3 - SIRALAMA VE ARAMA");
+        cout << "  1. Bubble Sort vs Insertion Sort (Sayfa Sayisina Gore)\n"
+             << "  2. Quick Sort (ID'ye Gore) ve Binary Search (Ikili Arama)\n"
+             << "  0. Ana Menuye Don\n";
+        cizgiCiz();
 
         switch (tamSayiOku("Seciminiz: ")) {
         case 1:
@@ -215,7 +220,7 @@ void modul3Menu()
         case 0:
             return;
         default:
-            cout << "[!] Gecersiz secim.\n";
+            cout << "[!] Gecersiz secim. Lutfen 0-2 arasinda bir deger girin.\n";
         }
     }
 }

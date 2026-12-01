@@ -51,36 +51,36 @@ Derleme: `g++ -std=c++11 *.cpp -o kutuphane` → Çalıştırma: `./kutuphane`
 
 | No | Senaryo | Girdi | Beklenen | Gerçekleşen | Durum | Test eden |
 |---|---|---|---|---|---|---|
-| 2-1 | Kuyruğa öğrenci ekleme | `2` → `1` → no, ad, kitap | Öğrenci sıranın sonuna eklenir | 2001 numaralı öğrenci 4. sıraya eklendi. | Geçti | Otomatik test |
-| 2-2 | Kuyruğu listeleme | `2` → `3` | Öğrenciler FIFO sırasıyla, sıra numarasıyla listelenir | 1001, 1002, 1003 ve 2001 numaralı öğrenciler 1–4 olarak listelendi. | Geçti | Otomatik test |
-| 2-3 | Dequeue | `2` → `2` | Baştaki öğrenciye "kitap verildi" mesajı, kayıt silinir | 1001 numaralı öğrenciye kitap verildi, sıranın başına 1002 geçti ve teslim geçmişe yazıldı. | Geçti | Otomatik test |
-| 2-4 | Boş kuyrukta Dequeue | Kuyruğu boşalt → `2` | "Kuyruk boş" mesajı | Üç öğrenci sırayla çıkarıldı. Dördüncü denemede kuyruğun boş olduğu bildirildi. | Geçti | Otomatik test |
-| 2-5 | Aynı öğrenci no | Kuyrukta olan no ile ekleme | Uyarı verilir | 1002 numarası için uyarı verildi. Kuyrukta üç öğrenci kaldı. | Geçti | Otomatik test |
-| 2-6 | Negatif öğrenci no | No: `-3` | Uyarı verilir | `-3` ve `0` için pozitif numara uyarısı verildi. Kuyrukta üç öğrenci kaldı. | Geçti | Otomatik test |
-| 2-7 | İşlem geçmişi | Modül 1'de kitap ekle → `2` → `4` | Eklenen kitap yığının en üstünde | Kataloğa eklenen 200 numaralı kitabın kaydı geçmişte ilk sırada gösterildi. | Geçti | Otomatik test |
-| 2-8 | Peek | `2` → `5` | En son işlem gösterilir, yığından çıkmaz | Son kayıt gösterildi. Listede aynı kayıt tepede, toplam kayıt sayısı iki kaldı. | Geçti | Otomatik test |
-| 2-9 | Pop | `2` → `6` | En son işlem çıkarılır ve gösterilir | Son kayıt gösterilip çıkarıldı. Bir önceki kayıt tepeye geçti ve sayaç bire düştü. | Geçti | Otomatik test |
-| 2-10 | Boş yığında Pop/Peek | Yığını boşalt → `5`, `6` | "Yığın boş" mesajı | İki örnek kayıt çıkarıldı. Peek ve Pop boş yığın uyarısı verdi. | Geçti | Otomatik test |
+| 2-1 | Kuyruğa öğrenci ekleme | `2` → `1` → no, ad, kitap | Öğrenci sıranın sonuna eklenir | 2001 numaralı öğrenci 4. sıraya eklendi. | Geçti | Yakup Güneş |
+| 2-2 | Kuyruğu listeleme | `2` → `3` | Öğrenciler FIFO sırasıyla, sıra numarasıyla listelenir | 1001, 1002, 1003 ve 2001 numaralı öğrenciler 1–4 olarak listelendi. | Geçti | Yakup Güneş |
+| 2-3 | Dequeue | `2` → `2` | Baştaki öğrenciye "kitap verildi" mesajı, kayıt silinir | 1001 numaralı öğrenciye kitap verildi, sıranın başına 1002 geçti ve teslim geçmişe yazıldı. | Geçti | Yakup Güneş |
+| 2-4 | Boş kuyrukta Dequeue | Kuyruğu boşalt → `2` | "Kuyruk boş" mesajı | Üç öğrenci sırayla çıkarıldı. Dördüncü denemede kuyruğun boş olduğu bildirildi. | Geçti | Yakup Güneş |
+| 2-5 | Aynı öğrenci no | Kuyrukta olan no ile ekleme | Uyarı verilir | 1002 numarası için uyarı verildi. Kuyrukta üç öğrenci kaldı. | Geçti | Yakup Güneş |
+| 2-6 | Negatif öğrenci no | No: `-3` | Uyarı verilir | `-3` ve `0` için pozitif numara uyarısı verildi. Kuyrukta üç öğrenci kaldı. | Geçti | Yakup Güneş |
+| 2-7 | İşlem geçmişi | Modül 1'de kitap ekle → `2` → `4` | Eklenen kitap yığının en üstünde | Kataloğa eklenen 200 numaralı kitabın kaydı geçmişte ilk sırada gösterildi. | Geçti | Yakup Güneş |
+| 2-8 | Peek | `2` → `5` | En son işlem gösterilir, yığından çıkmaz | Son kayıt gösterildi. Listede aynı kayıt tepede, toplam kayıt sayısı iki kaldı. | Geçti | Yakup Güneş |
+| 2-9 | Pop | `2` → `6` | En son işlem çıkarılır ve gösterilir | Son kayıt gösterilip çıkarıldı. Bir önceki kayıt tepeye geçti ve sayaç bire düştü. | Geçti | Yakup Güneş |
+| 2-10 | Boş yığında Pop/Peek | Yığını boşalt → `5`, `6` | "Yığın boş" mesajı | İki örnek kayıt çıkarıldı. Peek ve Pop boş yığın uyarısı verdi. | Geçti | Yakup Güneş |
 
 ## Modül 3 – Sıralama ve Arama
 
 | No | Senaryo | Girdi | Beklenen | Gerçekleşen | Durum | Test eden |
 |---|---|---|---|---|---|---|
-| 3-1 | Bubble vs Insertion | `3` → `1` | Orijinal sıra, iki sıralama sonucu ve karşılaştırma tablosu | Orijinal sıra gösterildi. İki sonuç da sayfa sayısına göre artan sırada. Bubble: 21 karşılaştırma, 10 takas. Insertion: 14 karşılaştırma, 10 kaydırma. | Geçti | yusufalltan (otomatik) |
-| 3-2 | Quick Sort | `3` → `2` | Kitaplar ID'ye göre sıralı, sayaçlar gösterilir | ID sırası 101–107. 11 karşılaştırma ve 6 takas gösterildi. | Geçti | yusufalltan (otomatik) |
-| 3-3 | Binary Search (var) | `3` → `2` → `105` | Adımlar ve "bulundu" mesajı | Sol, orta, sağ indisleri ve bakılan ID yazdırıldı. ID 105 üçüncü adımda bulundu. | Geçti | yusufalltan (otomatik) |
-| 3-4 | Binary Search (yok) | `3` → `2` → `999` | Adımlar ve "bulunamadı" mesajı | Sol, orta, sağ indisleri ve bakılan ID yazdırıldı. ID 999 üç adımda bulunamadı. | Geçti | yusufalltan (otomatik) |
-| 3-5 | Boş katalog | Tüm kitapları sil → `3` → `1`, `2` | "Katalog boş" mesajı | Yedi kitap silindi. Her iki menü seçeneği de boş katalog uyarısı verdi. | Geçti | yusufalltan (otomatik) |
-| 3-6 | Tek kitap | Tek kitap bırak → `3` → `1` | Anlaşılır mesaj | Sayfa karşılaştırması en az iki kitap istedi. Kalan 105 numaralı kitap ID aramasında bir adımda bulundu. | Geçti | yusufalltan (otomatik) |
-| 3-7 | Geçersiz arama girdisi | `3` → `2` → `abc` → `105` → `7` → `0` | Hatalı girişlerde uyarı verilir ve girdi yeniden istenir. | Harfli ID reddedildi, 105 bulundu ve 7 girilince 0 veya 1 istendi. | Geçti | yusufalltan (otomatik) |
+| 3-1 | Bubble vs Insertion | `3` → `1` | Orijinal sıra, iki sıralama sonucu ve karşılaştırma tablosu | Orijinal sıra gösterildi. İki sonuç da sayfa sayısına göre artan sırada. Bubble: 21 karşılaştırma, 10 takas. Insertion: 14 karşılaştırma, 10 kaydırma. | Geçti | Yusuf Altan |
+| 3-2 | Quick Sort | `3` → `2` | Kitaplar ID'ye göre sıralı, sayaçlar gösterilir | ID sırası 101–107. 11 karşılaştırma ve 6 takas gösterildi. | Geçti | Yusuf Altan |
+| 3-3 | Binary Search (var) | `3` → `2` → `105` | Adımlar ve "bulundu" mesajı | Sol, orta, sağ indisleri ve bakılan ID yazdırıldı. ID 105 üçüncü adımda bulundu. | Geçti | Yusuf Altan |
+| 3-4 | Binary Search (yok) | `3` → `2` → `999` | Adımlar ve "bulunamadı" mesajı | Sol, orta, sağ indisleri ve bakılan ID yazdırıldı. ID 999 üç adımda bulunamadı. | Geçti | Yusuf Altan |
+| 3-5 | Boş katalog | Tüm kitapları sil → `3` → `1`, `2` | "Katalog boş" mesajı | Yedi kitap silindi. Her iki menü seçeneği de boş katalog uyarısı verdi. | Geçti | Yusuf Altan |
+| 3-6 | Tek kitap | Tek kitap bırak → `3` → `1` | Anlaşılır mesaj | Sayfa karşılaştırması en az iki kitap istedi. Kalan 105 numaralı kitap ID aramasında bir adımda bulundu. | Geçti | Yusuf Altan |
+| 3-7 | Geçersiz arama girdisi | `3` → `2` → `abc` → `105` → `7` → `0` | Hatalı girişlerde uyarı verilir ve girdi yeniden istenir. | Harfli ID reddedildi, 105 bulundu ve 7 girilince 0 veya 1 istendi. | Geçti | Yusuf Altan |
 
 ## Modül 4 – Graf ve Kampüs Rotası
 
 | No | Senaryo | Girdi | Beklenen | Gerçekleşen | Durum | Test eden |
 |---|---|---|---|---|---|---|
-| 4-1 | Komşuluk matrisi | `4` → `1` | Simetrik matris başlıklı tablo hâlinde | | | |
-| 4-2 | BFS | `4` → `2` → `0` | Ziyaret sırası "A -> B -> C" biçiminde | | | |
-| 4-3 | DFS | `4` → `3` → `0` | Ziyaret sırası "A -> B -> C" biçiminde | | | |
-| 4-4 | Dijkstra | `4` → `4` → `0` → `5` | En kısa mesafe ve rota | | | |
-| 4-5 | Başlangıç = hedef | `4` → `4` → `2` → `2` | Uygun mesaj | | | |
-| 4-6 | Geçersiz birim no | `4` → `2` → `99` | "Geçersiz bina numarası" | | | |
+| 4-1 | Komşuluk matrisi | `4` → `1` | Simetrik matris başlıklı tablo hâlinde | 6 birim listelendi, matris kısaltmalı tablo hâlinde ve simetrik (MK-MB 200 = MB-MK 200) gösterildi. | Geçti | Hasan Hüseyin İkiz |
+| 4-2 | BFS | `4` → `2` → `0` | Ziyaret sırası "A -> B -> C" biçiminde | Merkez Kütüphane'den: MK -> BL -> MB -> YS -> OI -> KS (katman katman). | Geçti | Hasan Hüseyin İkiz |
+| 4-3 | DFS | `4` → `3` → `0` | Ziyaret sırası "A -> B -> C" biçiminde | Merkez Kütüphane'den: MK -> BL -> MB -> KS -> OI -> YS (derinlemesine). | Geçti | Hasan Hüseyin İkiz |
+| 4-4 | Dijkstra | `4` → `4` → `0` → `5` | En kısa mesafe ve rota | Toplam 290 metre. Rota: Merkez Kütüphane -> Yemekhane -> Konferans Salonu. | Geçti | Hasan Hüseyin İkiz |
+| 4-5 | Başlangıç = hedef | `4` → `4` → `2` → `2` | Uygun mesaj | "Başlangıç ve hedef aynı birim: Mühendislik Binası. Mesafe: 0 metre." mesajı verildi. | Geçti | Hasan Hüseyin İkiz |
+| 4-6 | Geçersiz birim no | `4` → `2` → `99` | "Geçersiz bina numarası" | "Geçersiz bina numarası. 0 ile 5 arasında bir değer girin." uyarısı verildi ve işlem iptal edildi. | Geçti | Hasan Hüseyin İkiz |
