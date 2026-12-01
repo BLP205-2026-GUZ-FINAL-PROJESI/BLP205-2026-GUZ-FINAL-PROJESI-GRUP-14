@@ -1,7 +1,5 @@
 # Kampüs Kütüphanesi ve Öğrenci Hizmetleri Otomasyonu
 
-> **Not:** Geliştirme aşamasında. Modüller ekip üyeleri tarafından tamamlandıkça bu belge güncellenecektir.
-
 **Ders:** BLP 205 Veri Yapıları – Final Projesi
 **Grup:** 14 (BLP205-2026-GUZ-FINAL-PROJESI-GRUP-14)
 **Kurum:** Doğuş Üniversitesi MYO – Bilgisayar Programcılığı
@@ -77,7 +75,45 @@ g++ -std=c++11 -Wall -Wextra *.cpp -o kutuphane
 
 ## Örnek Kullanım
 
-_(Modüller tamamlandığında doldurulacak.)_
+Program açılışında örnek veriler (7 kitap, 4 duyuru, ödünç sırasında 3 öğrenci, 6 birimlik kampüs grafı) otomatik yüklenir. Kullanıcı ana menüden bir modül, ardından ilgili alt işlemi seçer.
+
+**Ana menü:**
+
+```
+============================================================
+  KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI OTOMASYONU
+============================================================
+  1. Modul 1 - Kitap Katalogu, Duyurular, Dosya (Bagli Listeler)
+  2. Modul 2 - Odunc Sirasi ve Islem Gecmisi (Kuyruk / Yigin)
+  3. Modul 3 - Kitap Siralama ve Arama Algoritmalari
+  4. Modul 4 - Kampus Rota Analizi (Graf)
+  0. Cikis
+------------------------------------------------------------
+Seciminiz:
+```
+
+**Örnek 1 – Kitapları listeleme (Modül 1A):** `1` → `5`
+
+```
+ID      Kitap Adi                       Yazar                      Sayfa
+------------------------------------------------------------------------
+104     Algoritmalara Giris             Thomas H. Cormen            1312
+101     Veri Yapilari ve Algoritmalar   Rifat Colkesen               420
+...
+Toplam kitap: 7
+```
+
+**Örnek 2 – En kısa rota / Dijkstra (Modül 4):** `4` → `4` → başlangıç `0` → hedef `5`
+
+```
+============================================================
+  EN KISA ROTA (DIJKSTRA)
+============================================================
+Toplam mesafe: 290 metre
+Rota: Merkez Kutuphane -> Yemekhane ve Sosyal Alan -> Konferans Salonu
+```
+
+**Örnek 3 – Hatalı giriş kontrolü:** Ana menüde harf (`abc`) veya aralık dışı sayı girilirse program uyarı verip girişi yeniden ister; hiçbir modül çökmeden çalışmaya devam eder. Çıkışta (`0`) tüm modüllerin bağlı liste / yığın / kuyruk düğümleri `delete` ile serbest bırakılır ve silinen düğüm sayıları ekrana yazılır.
 
 ## Kampüs Modeli
 
